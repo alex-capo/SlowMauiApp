@@ -22,7 +22,7 @@ public static class MauiProgram
             .RegisterViews()
             .RegisterViewModels()
             .RegisterServices()
-            .Services.AddTransient<ItemRepository>();
+            .RegisterRepositories();
 
         return builder.Build();
     }
@@ -50,8 +50,16 @@ public static class MauiProgram
     /// </summary>
     private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
     {
-        builder.Services.AddHttpClient<IItemService, ItemService>();
-        builder.Services.AddTransient<SlowService>();
+        builder.Services.AddHttpClient<ItemService>();
+        return builder;
+    }
+
+    /// <summary>
+    /// Registers repositories classes for dependency injection.
+    /// </summary>
+    private static MauiAppBuilder RegisterRepositories(this MauiAppBuilder builder)
+    {
+        builder.Services.AddTransient<ItemRepository>();
         return builder;
     }
 }
