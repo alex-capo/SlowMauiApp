@@ -1,7 +1,14 @@
 ﻿namespace SlowMauiApp;
 
+/// <summary>
+/// Configures and builds the .NET MAUI application.
+/// </summary>
 public static class MauiProgram
 {
+    /// <summary>
+    /// Creates and configures the MAUI app.
+    /// </summary>
+    /// <returns>The configured <see cref="MauiApp"/> instance.</returns>
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
@@ -19,20 +26,32 @@ public static class MauiProgram
 
         return builder.Build();
     }
+
+    /// <summary>
+    /// Registers view classes for dependency injection.
+    /// </summary>
     private static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
     {
         builder.Services.AddTransient<MainPage>();
         return builder;
     }
+
+    /// <summary>
+    /// Registers view model classes for dependency injection.
+    /// </summary>
     private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
     {
         builder.Services.AddTransient<MainViewModel>();
         return builder;
     }
 
+    /// <summary>
+    /// Registers service classes for dependency injection.
+    /// </summary>
     private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
     {
-        builder.Services.AddHttpClient<ItemService>();
+        builder.Services.AddHttpClient<IItemService, ItemService>();
+        builder.Services.AddTransient<SlowService>();
         return builder;
     }
 }

@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace SlowMauiApp.Helpers;
+﻿namespace SlowMauiApp.Helpers;
 
 public static class ServiceHelper
 {
