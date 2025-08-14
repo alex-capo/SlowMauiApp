@@ -1,13 +1,14 @@
-using Microsoft.Maui.Controls;
+namespace SlowMauiApp;
 
-namespace SlowMauiApp
+public partial class App : Application
 {
-    public partial class App : Application
+    public App()
     {
-        public App()
-        {
-            InitializeComponent();
-            MainPage = new MainPage();
-        }
+        InitializeComponent();
+    }
+
+    protected override Window CreateWindow(IActivationState activationState)
+    {
+        return new Window(new MainPage());
     }
 }

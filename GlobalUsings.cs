@@ -1,0 +1,20 @@
+﻿global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Maui.Controls.Hosting;
+global using Microsoft.Maui.Hosting;
+global using SlowMauiApp.ViewModels;
+global using SlowMauiApp.Models;
+global using System.Collections.ObjectModel;
+global using Microsoft.Maui.Controls;
+global using Microsoft.Maui;
+global using SlowMauiApp.Views;
+global using System.Net.Http;
+global using System.Net.Http.Json;
+global using System.Collections.Generic;
+global using System.Threading.Tasks;
+global using System;
+global using CommunityToolkit.Mvvm.ComponentModel;
+global using Microsoft.Maui.ApplicationModel;
+global using SlowMauiApp.Helpers;
+global using SlowMauiApp.Repository;
+global using SlowMauiApp.Services;
+
